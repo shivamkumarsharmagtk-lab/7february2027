@@ -1,0 +1,1004 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wedding Invitation | Ishmeet & Shruti</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Great+Vibes&family=Marcellus&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royalRed: '#800020',
+            deepMaroon: '#4A040D',
+            goldAccent: '#D4AF37',
+            goldLight: '#F8E9B0',
+            creamBg: '#FAF6EE',
+            cardBg: '#FFFDF9'
+          },
+          fontFamily: {
+            marcellus: ['Marcellus', 'serif'],
+            cinzel: ['Cinzel Decorative', 'serif'],
+            hindi: ['Yatra One', 'Rozha One', 'serif'],
+            script: ['Great Vibes', 'cursive']
+          }
+        }
+      }
+    }
+    
+  </script>
+
+  <style>
+    /* Floating Petals Canvas Overlay */
+#flowerCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Allows clicking on text and buttons behind it */
+  z-index: 10;           /* Sits gently over background elements */
+}
+    /* Background Canvas & Particle FX */
+    body {
+      background-color: #FAF6EE;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+        radial-gradient(#d4af3720 1.5px, transparent 1.5px), 
+        radial-gradient(#d4af3710 1.5px, #FAF6EE 1.5px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      background-position: 0 0, 0 0, 18px 18px;
+      color: #4A040D;
+      overflow-x: hidden;
+    }
+
+    /* 3D Royal Envelope Flap CSS */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+    
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* 3D Smooth Door Animation */
+    .door-wrapper {
+      perspective: 1500px;
+      transform-style: preserve-3d;
+    }
+
+    .door-panel {
+      transition: transform 1.6s cubic-bezier(0.65, 0, 0.15, 1), opacity 1.2s ease-in-out;
+      transform-origin: left center;
+      backface-visibility: hidden;
+    }
+    .door-panel-right {
+      transform-origin: right center;
+    }
+
+    .doors-open .door-panel-left {
+      transform: rotateY(-110deg) translateX(-10px);
+      opacity: 0;
+    }
+
+    .doors-open .door-panel-right {
+      transform: rotateY(110deg) translateX(10px);
+      opacity: 0;
+    }
+
+    /* Gold Glowing Pulsation */
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 0 10px rgba(212, 175, 55, 0.2); }
+      50% { box-shadow: 0 0 45px rgba(212, 175, 55, 0.95), inset 0 0 20px rgba(212, 175, 55, 0.6); }
+    }
+    .pulse-gold {
+      animation: goldPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Shimmer effect for gold details */
+    @keyframes goldShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-gold {
+      background: linear-gradient(90deg, #D4AF37 0%, #FFF8DC 50%, #D4AF37 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip
+      background-clip: ;: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 4s infinite linear;
+    }
+
+    /* Scratch Canvas Styling */
+    #scratchCanvas {
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Scrollbar Aesthetics */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF6EE; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+  </style>
+</head>
+<body class="font-marcellus selection:bg-goldAccent selection:text-white">
+  <!-- Background Canvas for Floating Petals -->
+<canvas id="flowerCanvas"></canvas>
+
+  <!-- HTML5 Audio Element for Local Music File -->
+  <audio id="weddingAudio" src="music.MP3.mp4"auto"></audio>
+
+  <!-- ==================== ROYAL ENVELOPE & DOORS ENTRANCE ==================== -->
+  <div id="doorOverlay" class="door-wrapper fixed inset-0 z-50 flex items-center justify-center overflow-hidden pointer-events-auto bg-deepMaroon/40 backdrop-blur-md">
+    
+    <!-- Left Royal Door Panel -->
+    <div class="door-panel door-panel-left absolute top-0 left-0 w-1/2 h-full bg-[#FAF3EB] border-r-2 border-goldAccent/80 flex flex-col justify-between items-end p-8 z-20 shadow-2xl">
+      <div class="w-28 h-28 border-t-2 border-l-2 border-goldAccent/50 rounded-tl-xl"></div>
+      <div class="text-goldAccent/30 text-7xl font-hindi pr-6">ॐ</div>
+      <div class="w-28 h-28 border-b-2 border-l-2 border-goldAccent/50 rounded-bl-xl"></div>
+    </div>
+    
+    <!-- Right Royal Door Panel -->
+    <div class="door-panel door-panel-right absolute top-0 right-0 w-1/2 h-full bg-[#FAF3EB] border-l-2 border-goldAccent/80 flex flex-col justify-between items-start p-8 z-20 shadow-2xl">
+      <div class="w-28 h-28 border-t-2 border-r-2 border-goldAccent/50 rounded-tr-xl"></div>
+      <div class="text-goldAccent/30 text-7xl font-hindi pl-6">卐</div>
+      <div class="w-28 h-28 border-b-2 border-r-2 border-goldAccent/50 rounded-br-xl"></div>
+    </div>
+
+    <!-- Interactive Envelope Container -->
+    <div id="envelopeContainer" class="envelope-wrapper relative z-30 w-80 md:w-96 h-56 bg-creamBg rounded-xl border-2 border-goldAccent shadow-2xl flex items-center justify-center p-4">
+      
+      <!-- Envelope Flap (Top triangular lid) -->
+      <div id="envelopeFlap" class="envelope-flap absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-creamBg to-[#F3E7D3] border-b-2 border-goldAccent/80 rounded-t-xl z-20 flex justify-center items-start pt-2 shadow-md">
+        <!-- Wax Stamp Seal Button -->
+        <div onclick="openEnvelope()" class="cursor-pointer -mt-2 transition-transform duration-300 hover:scale-110 active:scale-95 flex flex-col items-center">
+          <div class="w-20 h-20 rounded-full bg-royalRed border-4 border-goldAccent flex items-center justify-center pulse-gold shadow-2xl">
+            <!-- Vector Mini Ganesha on Wax Stamp -->
+            <div class="relative w-16 h-16 rounded-full bg-[#6b1d2f] border-2 border-amber-400 flex items-center justify-center cursor-pointer shadow-lg max-auto ">
+          <!-- ॐ-->
+           <span class="text-2xl font bold text-amber-200 select-none"> ॐ</span>
+           <p class="text-xs uppercase tracking-widest text-amber-400/90 mt-2 font-semibold select-none"></p>
+            </div>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envelope Body Content Preview -->
+      <div class="text-center space-y-2 mt-8">
+        
+        <p id="coverBtnTextEn" class="text-[11px] tracking-widest uppercase text-goldAccent font-bold">CLICK WAX SEAL TO UNFOLD</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== MAIN SCROLLING INVITATION ==================== -->
+  <div id="mainContent" class="min-h-screen max-w-2xl mx-auto px-4 py-8 relative">
+    
+    <!-- STICKY CONTROLS HEADER -->
+    <header class="sticky top-4 z-40 flex justify-between items-center bg-cardBg/90 backdrop-blur-md px-5 py-2.5 rounded-full border border-goldAccent/50 shadow-md mb-8">
+      <div class="w-9 h-9 rounded-full border border-goldAccent flex items-center justify-center text-royalRed font-cinzel font-bold text-sm bg-creamBg shadow-inner">
+        I&S
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <!-- Audio Toggle Button -->
+        <button id="audioToggleBtn" onclick="toggleAudio()" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-goldAccent/70 text-royalRed bg-creamBg hover:bg-goldAccent/20 transition-all text-xs font-semibold shadow-sm">
+          <svg id="audioIconOff" class="w-4 h-4 text-royalRed" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <svg id="audioIconOn" class="w-4 h-4 text-royalRed hidden animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <span id="audioBtnText">MUSIC</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <button onclick="toggleLanguage()" class="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border border-goldAccent text-xs font-semibold text-royalRed bg-creamBg hover:bg-goldAccent/20 transition-all shadow-sm">
+          <span id="langLabel">HI / EN</span>
+          <svg class="w-3.5 h-3.5 text-goldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ROYAL INVITATION CARD CONTAINER -->
+    <div class="bg-cardBg rounded-2xl border-2 border-goldAccent/70 p-6 md:p-10 shadow-2xl relative overflow-hidden text-center space-y-8">
+      
+      <!-- Top Decorative Arch Motif -->
+      <div class="flex justify-center items-center space-x-2 text-goldAccent">
+        <span>❖</span>
+        <span class="text-2xl font-hindi text-royalRed">॥ ॐ ॥</span>
+        <span>❖</span>
+      </div>
+
+      <!-- LORD GANESHA IMAGE CONTAINER WITH SVG FALLBACK -->
+      <div class="flex justify-center">
+        <div class="relative w-48 h-48 md:w-56 md:h-56 flex items-center justify-center p-2 rounded-full border-2 border-goldAccent/80 bg-gradient-to-b from-goldLight/40 via-creamBg to-transparent shadow-xl overflow-hidden">
+          <img src="ganesh.png" alt="Lord Ganesha" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; document.getElementById('ganeshaSvgFallback').classList.remove('hidden');" />
+          
+          <!-- Fallback HD Vector SVG Ganesha -->
+          <svg id="ganeshaSvgFallback" viewBox="0 0 300 300" class="hidden w-44 h-44 md:w-52 md:h-52 drop-shadow-lg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F3E5AB" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#996515" />
+              </linearGradient>
+              <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#A00028" />
+                <stop offset="100%" stop-color="#5B0612" />
+              </linearGradient>
+            </defs>
+
+            <circle cx="150" cy="150" r="140" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="6 4" />
+            <circle cx="150" cy="150" r="132" fill="none" stroke="#D4AF37" stroke-width="1" />
+
+            <path d="M150 20 L175 65 L125 65 Z" fill="url(#goldGrad)" stroke="#800020" stroke-width="2"/>
+            <path d="M150 10 L162 35 L138 35 Z" fill="url(#redGrad)"/>
+            <circle cx="150" cy="18" r="4" fill="#FAF6EE" stroke="#D4AF37" stroke-width="1.5"/>
+
+            <path d="M115 75 C 60 55, 65 125, 112 115 Z" fill="#FAF6EE" stroke="#800020" stroke-width="3"/>
+            <path d="M185 75 C 240 55, 235 125, 188 115 Z" fill="#FAF6EE" stroke="#800020" stroke-width="3"/>
+
+            <path d="M115 80 C115 60, 185 60, 185 80 C185 110, 170 135, 170 165 C170 190, 195 190, 195 165 C195 145, 180 145, 180 155" fill="none" stroke="url(#redGrad)" stroke-width="8" stroke-linecap="round"/>
+
+            <path d="M136 72 Q 150 80 164 72" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="150" y1="66" x2="150" y2="92" stroke="#800020" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="150" cy="95" r="3.5" fill="url(#goldGrad)"/>
+
+            <path d="M125 105 L112 108" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M175 105 L186 110" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="198" cy="160" r="6" fill="url(#goldGrad)" stroke="#800020" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Sloka -->
+      <div id="slokaContainer" class="space-y-2">
+        <h2 id="slokaTitle" class="text-2xl md:text-3xl font-hindi text-royalRed font-bold tracking-wide">
+          ॥ श्री गणेशाय नमः ॥
+        </h2>
+        <p id="slokaText" class="text-sm md:text-base text-deepMaroon leading-relaxed px-4 max-w-lg mx-auto font-hindi italic">
+          वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br/>
+          निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+        </p>
+      </div>
+
+      <!-- COUPLE PHOTO CONTAINER (17308.JPG) -->
+      <div class="flex justify-center items-center my-6">
+        <div class="relative group">
+          <div class="w-48 h-48 md:w-60 md:h-60 rounded-full p-2 bg-gradient-to-tr from-darkGold via-goldAccent to-lightGold shadow-2xl">
+            <img src="17308.JPG.png" alt="Ishmeet Singh & Shruti Sharma" class="w-full h-full object-cover object-top rounded-full border-2 border-creamBg shadow-inner" onerror="this.onerror=null; this.src='https://placehold.co/400x400/800020/FFFFFF?text=Ishmeet+%26+Shruti';" />
+            
+          </div>
+          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-royalRed text-goldLight px-4 py-1 rounded-full border border-goldAccent text-xs font-cinzel tracking-widest shadow-lg whitespace-nowrap">
+            ISHMEET & SHRUTI
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple Names -->
+      <div class="space-y-3 pt-2">
+        <span id="subHeader" class="text-xs uppercase tracking-[0.3em] text-goldAccent font-bold">WEDDING INVITATION</span>
+        <h1 id="brideName" class="text-3xl md:text-5xl font-cinzel text-royalRed font-bold tracking-wider uppercase">SHRUTI           </h1>
+        <div class="flex items-center justify-center space-x-4 py-1">
+          <div class="h-px bg-goldAccent/60 w-12"></div>
+          <span id="wedsText" class="font-script text-3xl md:text-4xl text-goldAccent">weds</span>
+          <div class="h-px bg-goldAccent/60 w-12"></div>
+        </div>
+        <h1 id="groomName" class="text-3xl md:text-5xl font-cinzel text-royalRed font-bold tracking-wider uppercase">      ISHMEET</h1>
+      </div>
+
+      <!-- ==================== SCRATCH CARD FOR WEDDING DATE ==================== -->
+      <div class="my-8 p-6 rounded-2xl bg-creamBg border-2 border-goldAccent/70 shadow-lg relative overflow-hidden">
+        <p id="scratchInstruction" class="text-xs font-bold uppercase tracking-widest text-royalRed mb-3">
+          ✨ SCRATCH BELOW TO REVEAL THE WEDDING DATE & TIMER ✨
+        </p>
+
+        <div class="relative w-full max-w-md mx-auto min-h-[140px] rounded-xl overflow-hidden border border-goldAccent/40 bg-cardBg flex flex-col justify-center items-center p-4">
+          
+          <!-- Revealed Date & Countdown Beneath Scratch Foil -->
+          <div class="text-center space-y-2 z-0">
+            <p id="eventDate" class="text-xl md:text-2xl font-cinzel font-bold text-royalRed">07 FEBRUARY 2027</p>
+            <p id="eventDayTime" class="text-xs text-deepMaroon font-semibold">SUNDAY • AT 06:00 PM ONWARDS</p>
+             
+            
+            <!-- Live Countdown Timer -->
+            <div class="pt-2 grid grid-cols-4 gap-2 max-w-xs mx-auto text-center">
+              <div class="bg-creamBg border border-goldAccent/40 p-1.5 rounded">
+                <span id="timerDays" class="block text-lg font-cinzel font-bold text-royalRed">00</span>
+                <span id="labelDays" class="text-[9px] text-deepMaroon/70">DAYS</span>
+              </div>
+              <div class="bg-creamBg border border-goldAccent/40 p-1.5 rounded">
+                <span id="timerHours" class="block text-lg font-cinzel font-bold text-royalRed">00</span>
+                <span id="labelHours" class="text-[9px] text-deepMaroon/70">HRS</span>
+              </div>
+              <div class="bg-creamBg border border-goldAccent/40 p-1.5 rounded">
+                <span id="timerMinutes" class="block text-lg font-cinzel font-bold text-royalRed">00</span>
+                <span id="labelMinutes" class="text-[9px] text-deepMaroon/70">MINS</span>
+              </div>
+              <div class="bg-creamBg border border-goldAccent/40 p-1.5 rounded">
+                <span id="timerSeconds" class="block text-lg font-cinzel font-bold text-royalRed">00</span>
+                <span id="labelSeconds" class="text-[9px] text-deepMaroon/70">SECS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- HTML5 Canvas Overlay for Scratching -->
+          <canvas id="scratchCanvas" class="absolute inset-0 z-10 w-full h-full rounded-xl"></canvas>
+        </div>
+      </div>
+      <!-- Add to Calendar Button -->
+<div class="pt-2 flex justify-center">
+  <button onclick="addToCalendar()" class="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full bg-creamBg text-royalRed text-xs font-semibold border border-goldAccent hover:bg-goldAccent/20 transition-all shadow-md">
+    <svg class="w-4 h-4 text-royalRed" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+    </svg>
+    <span>ADD TO CALENDAR</span>
+  </button>
+</div>
+
+      <!-- Family Information Section -->
+      <div class="space-y-6">
+        <h2 id="familiesTitle" class="text-lg md:text-xl font-cinzel text-royalRed font-bold tracking-widest">TWO FAMILIES UNITE</h2>
+        <div class="grid md:grid-cols-2 gap-6 text-left">
+          
+           <!-- Bride Family -->
+          <div class="p-5 rounded-xl bg-creamBg border border-goldAccent/50 space-y-3">
+            <div class="border-b border-goldAccent/30 pb-2">
+              <span id="brideFamilyTag" class="text-[10px] font-bold tracking-widest uppercase text-goldAccent">BRIDE'S FAMILY</span>
+              <h3 id="brideCardName" class="text-xl font-cinzel font-bold text-royalRed">SHRUTI SHARMA</h3>
+            </div>
+            <div class="text-xs text-deepMaroon space-y-1.5 font-hindi">
+              <p><strong id="lblBrideMother">Mother:</strong> Smt. Pratima Kumari Sharma</p>
+              <p><strong id="lblBrideFather">Father:</strong> Shri Binod Kumar Sharma</p>
+              <p><strong>Contact:</strong> <a href="tel:+919434117209" class="underline">+91 9434117209</a></p>
+            </div>
+          </div>
+
+          
+          <!-- Groom Family -->
+          <div class="p-5 rounded-xl bg-creamBg border border-goldAccent/50 space-y-3">
+            <div class="border-b border-goldAccent/30 pb-2">
+              <span id="groomFamilyTag" class="text-[10px] font-bold tracking-widest uppercase text-goldAccent">GROOM'S FAMILY</span>
+              <h3 id="groomCardName" class="text-xl font-cinzel font-bold text-royalRed">ISHMEET SINGH</h3>
+            </div>
+            <div class="text-xs text-deepMaroon space-y-1.5 font-hindi">
+              <p><strong id="lblGroomMother">Mother:</strong> Smt. Loveleen Kaur</p>
+              <p><strong id="lblGroomFather">Father:</strong> Shri Randhir Singh</p>
+              <p><strong>Contact:</strong> <a href="tel:+919781822000" class="underline">+91 9781822000</a></p>
+            </div>
+          </div>
+
+         
+        </div>
+      </div>
+
+      <!-- Venue & Map -->
+      <div class="p-6 md:p-8 rounded-xl bg-gradient-to-b from-creamBg to-cardBg border-2 border-goldAccent/60 space-y-4">
+        <span id="itineraryHeader" class="text-xs uppercase tracking-[0.2em] text-goldAccent font-bold">॥ WEDDING VENUE ॥</span>
+        <h3 id="venueName" class="text-2xl font-cinzel font-bold text-royalRed">ANDAAJ MANSION, NEW DELHI</h3>
+        <p id="venueDetails" class="text-xs md:text-sm text-deepMaroon font-hindi max-w-md mx-auto leading-relaxed">
+          metro station, 63, Rama Rd, opposite Kirti Nagar, Block B, Najafgarh Road Industrial Area, New Delhi, Delhi, PIN-110015
+        </p>
+
+        <div class="pt-2 flex justify-center">
+          <a href="https://maps.google.com/?q=metro+station,+63,+Rama+Rd,+opposite+Kirti+Nagar,+Block+B,+Najafgarh+Road+Industrial+Area,+New+Delhi,+Delhi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full bg-royalRed text-goldLight text-xs font-semibold border border-goldAccent hover:bg-deepMaroon transition-all shadow-md">
+            <svg class="w-4 h-4 text-goldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span id="btnMap">GET DIRECTIONS ON GOOGLE MAPS</span>
+          </a>
+        </div>
+      </div>
+      
+
+      
+ 
+
+      
+
+      
+      <!-- Footer -->
+      <div class="space-y-3 border-t border-goldAccent/30 pt-6">
+        <h3 id="cordialTitle" class="text-lg font-cinzel font-bold text-royalRed">॥ CORDIAL INVITATION ॥</h3>
+        <p id="cordialDesc" class="text-xs text-deepMaroon/80 font-hindi max-w-md mx-auto">
+          We humbly request your gracious presence along with your family to grace the occasion and shower your blessings upon Ishmeet and Shruti.
+        </p>
+        <div class="text-royalRed font-hindi text-sm font-bold tracking-widest pt-2">*** ॐ शांति ***</div>
+      </div>
+
+    </div>
+    
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    let isHindi = false;
+    let audioCtx = null;
+    let isPlayingAudio = false;
+    let musicInterval = null;
+    let droneOscs = [];
+    let isUsingSynth = false;
+
+    const langData = {
+      en: {
+        coverBtnHi: "निमंत्रण पत्र खोलें",
+        coverBtnEn: "CLICK WAX SEAL TO UNFOLD",
+        slokaTitle: "॥ Shree Ganeshaya Namah ॥",
+        slokaText: "Vakratunda Mahakaya Suryakoti Samaprabha |\nNirvighnam Kuru Me Deva Sarvakaryeshu Sarvada ||",
+        subHeader: "WEDDING INVITATION",
+        groomName: "ISHMEET SINGH",
+        brideName: "SHRUTI SHARMA",
+        wedsText: "weds",
+        scratchInstruction: "✨ SCRATCH BELOW TO REVEAL THE WEDDING DATE & TIMER ✨",
+        eventDate: "07 FEBRUARY 2027",
+        eventDayTime: "SUNDAY • AT 06:00 PM ONWARDS",
+        labelDays: "DAYS",
+        labelHours: "HRS",
+        labelMinutes: "MINS",
+        labelSeconds: "SECS",
+        familiesTitle: "TWO FAMILIES UNITE",
+        groomFamilyTag: "GROOM'S FAMILY",
+        brideFamilyTag: "BRIDE'S FAMILY",
+        lblGroomMother: "Mother:",
+        lblGroomFather: "Father:",
+        lblBrideMother: "Mother:",
+        lblBrideFather: "Father:",
+        itineraryHeader: "॥ WEDDING VENUE ॥",
+        venueName: "ANDAAZ MANSION, NEW DELHI",
+        venueDetails: "metro station, 63, Rama Rd, opposite Kirti Nagar, Block B, Najafgarh Road Industrial Area, New Delhi, Delhi",
+        btnMap: "GET DIRECTIONS ON GOOGLE MAPS",
+        rsvpTag: "R.S.V.P",
+        rsvpTitle: "ATTENDANCE CONFIRMATION",
+        btnSubmitRsvp: "FILL RSVP FORM",
+        cordialTitle: "॥ CORDIAL INVITATION ॥",
+        cordialDesc: "We humbly request your gracious presence along with your family to grace the occasion and shower your blessings upon Ishmeet and Shruti."
+      },
+      hi: {
+        coverBtnHi: "निमंत्रण पत्र खोलें",
+        coverBtnEn: "सील पर क्लिक करें",
+        slokaTitle: "॥ श्री गणेशाय नमः ॥",
+        slokaText: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+        subHeader: "शुभ विवाह",
+        groomName: "इशमीत ",
+        brideName: "श्रुति ",
+        wedsText: "संग",
+        scratchInstruction: "✨ विवाह की तिथि और मुहूर्त देखने के लिए स्क्रैच करें ✨",
+        eventDate: "07 फ़रवरी 2027",
+        eventDayTime: "रविवार • सायंकाल 06:00 बजे से",
+        labelDays: "दिन",
+        labelHours: "घंटे",
+        labelMinutes: "मिनट",
+        labelSeconds: "सेकंड",
+        familiesTitle: "दो परिवारों का पावन बंधन",
+        groomFamilyTag: "वर पक्ष",
+        brideFamilyTag: "वधू पक्ष",
+        lblGroomMother: "माता:",
+        lblGroomFather: "पिता:",
+        lblBrideMother: "माता:",
+        lblBrideFather: "पिता:",
+        itineraryHeader: "॥ शुभ विवाह स्थल ॥",
+        venueName: "अंदाज़ मेंशन, नई दिल्ली",
+        venueDetails: "मेट्रो स्टेशन, 63, रामा रोड, कीर्ति नगर के सामने, ब्लॉक बी, नजफगढ़ रोड इंडस्ट्रियल एरिया, नई दिल्ली, दिल्ली",
+        btnMap: "गूगल मैप्स पर रास्ता देखें",
+        rsvpTag: "आर.एस.वी.पी",
+        rsvpTitle: "उपस्थिति की पुष्टि",
+        btnSubmitRsvp: "आर.एस.वी.पी फॉर्म भरें",
+        cordialTitle: "॥ दर्शनाभिलाषी ॥",
+        cordialDesc: "आपकी उपस्थिति ही हमारा परम सौभाग्य है। कृपया पधारकर इशमीत एवं श्रुति को अपना स्नेहाशीर्वाद प्रदान करें।"
+      }
+      
+    };
+
+    // Envelope & Door Opening Trigger Sequence
+    function openEnvelope() {
+      const container = document.getElementById('envelopeContainer');
+      container.classList.add('envelope-open');
+
+      startAudioPlayback();
+
+      setTimeout(() => {
+        const overlay = document.getElementById('doorOverlay');
+        overlay.classList.add('doors-open');
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          initScratchCard();
+        }, 1600);
+      }, 800);
+    }
+    
+
+    // HTML5 Scratch Card Implementation with Party Pop-Up
+  function initScratchCard() {
+    const canvas = document.getElementById('scratchCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.getBoundingClientRect();
+    
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+
+    // Fill Canvas with Gold Foil Gradient Texture
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grad.addColorStop(0, '#D4AF37');
+    grad.addColorStop(0.5, '#FFF8DC');
+    grad.addColorStop(1, '#996515');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Add Gold Pattern Overlay Text
+    ctx.fillStyle = '#800020';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SCRATCH WITH FINGER / MOUSE', canvas.width / 2, canvas.height / 2);
+
+    let isScratching = false;
+    let hasPopped = false;
+
+    function checkScratchPercentage() {
+      if (hasPopped) return;
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const pixels = imageData.data;
+      let transparentPixels = 0;
+
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] === 0) {
+          transparentPixels++;
+        }
+      }
+
+      const percentage = (transparentPixels / (pixels.length / 4)) * 100;
+
+      if (percentage >= 40) {
+        hasPopped = true;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.pointerEvents = 'none';
+        triggerPartyPopup();
+      }
+    }
+
+    function scratch(e) {
+      if (!isScratching) return;
+      const cRect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = clientX - cRect.left;
+      const y = clientY - cRect.top;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      checkScratchPercentage();
+    }
+
+    canvas.addEventListener('mousedown', (e) => { isScratching = true; scratch(e); });
+    canvas.addEventListener('mousemove', scratch);
+    window.addEventListener('mouseup', () => { isScratching = false; });
+
+    canvas.addEventListener('touchstart', (e) => { isScratching = true; scratch(e); });
+    canvas.addEventListener('touchmove', scratch);
+    window.addEventListener('touchend', () => { isScratching = false; });
+  }
+
+  // Function to handle the Party Pop-Up Burst
+  function triggerPartyPopup() {
+    const count = 200;
+    const defaults = {
+      origin: { y: 0.7 },
+      colors: ['#D4AF37', '#800020', '#FFF8DC', '#E6C687']
+    };
+
+    function fire(particleRatio, opts) {
+      confetti({
+        ...defaults,
+        ...opts,
+        particleCount: Math.floor(count * particleRatio)
+      });
+    }
+
+    fire(0.25, { spread: 26, startVelocity: 55 });
+    fire(0.2, { spread: 60 });
+    fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+    fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+    fire(0.1, { spread: 120, startVelocity: 45 });
+  }
+
+    // Language Toggle
+    function toggleLanguage() {
+      isHindi = !isHindi;
+      const lang = isHindi ? 'hi' : 'en';
+      const data = langData[lang];
+
+      document.getElementById('slokaTitle').innerText = data.slokaTitle;
+      document.getElementById('slokaText').innerText = data.slokaText;
+      document.getElementById('subHeader').innerText = data.subHeader;
+      document.getElementById('groomName').innerText = data.groomName;
+      document.getElementById('brideName').innerText = data.brideName;
+      document.getElementById('wedsText').innerText = data.wedsText;
+      document.getElementById('scratchInstruction').innerText = data.scratchInstruction;
+      document.getElementById('eventDate').innerText = data.eventDate;
+      document.getElementById('eventDayTime').innerText = data.eventDayTime;
+      document.getElementById('labelDays').innerText = data.labelDays;
+      document.getElementById('labelHours').innerText = data.labelHours;
+      document.getElementById('labelMinutes').innerText = data.labelMinutes;
+      document.getElementById('labelSeconds').innerText = data.labelSeconds;
+      document.getElementById('familiesTitle').innerText = data.familiesTitle;
+      document.getElementById('groomFamilyTag').innerText = data.groomFamilyTag;
+      document.getElementById('brideFamilyTag').innerText = data.brideFamilyTag;
+      document.getElementById('lblGroomMother').innerText = data.lblGroomMother;
+      document.getElementById('lblGroomFather').innerText = data.lblGroomFather;
+      document.getElementById('lblBrideMother').innerText = data.lblBrideMother;
+      document.getElementById('lblBrideFather').innerText = data.lblBrideFather;
+      document.getElementById('itineraryHeader').innerText = data.itineraryHeader;
+      document.getElementById('venueName').innerText = data.venueName;
+      document.getElementById('venueDetails').innerText = data.venueDetails;
+      document.getElementById('btnMap').innerText = data.btnMap;
+      document.getElementById('rsvpTag').innerText = data.rsvpTag;
+      document.getElementById('rsvpTitle').innerText = data.rsvpTitle;
+      document.getElementById('btnSubmitRsvp').innerText = data.btnSubmitRsvp;
+      document.getElementById('cordialTitle').innerText = data.cordialTitle;
+      document.getElementById('cordialDesc').innerText = data.cordialDesc;
+    }
+
+    // Countdown Timer (07 February 2027 18:00:00)
+    const weddingDate = new Date('2027-02-07T18:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance < 0) return;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("timerDays").innerText = String(days).padStart(2, '0');
+      document.getElementById("timerHours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("timerMinutes").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("timerSeconds").innerText = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Audio Control: Try playing music.mp3 first; fallback to Web Audio API Shehnai Synthesizer
+    function startAudioPlayback() {
+      const audio = document.getElementById('weddingAudio');
+      if (audio) {
+        audio.play().then(() => {
+          isPlayingAudio = true;
+          isUsingSynth = false;
+          updateAudioUI(true);
+        }).catch(() => {
+          // If music.mp3 is missing or blocked, start synth audio fallback
+          startShehnaiAudio();
+        });
+      } else {
+        startShehnaiAudio();
+      }
+    }
+
+    function toggleAudio() {
+      if (isPlayingAudio) {
+        stopAllAudio();
+      } else {
+        startAudioPlayback();
+      }
+    }
+
+    function updateAudioUI(playing) {
+      if (playing) {
+        document.getElementById('audioIconOff').classList.add('hidden');
+        document.getElementById('audioIconOn').classList.remove('hidden');
+        document.getElementById('audioBtnText').innerText = "PLAYING";
+      } else {
+        document.getElementById('audioIconOn').classList.add('hidden');
+        document.getElementById('audioIconOff').classList.remove('hidden');
+        document.getElementById('audioBtnText').innerText = "MUSIC";
+      }
+    }
+
+    function stopAllAudio() {
+      const audio = document.getElementById('weddingAudio');
+      if (audio) audio.pause();
+      stopShehnaiAudio();
+      isPlayingAudio = false;
+      updateAudioUI(false);
+    }
+
+    // Web Audio Synthesizer Fallback Engine
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playNote(freq, duration, delay = 0) {
+      if (!audioCtx || !isPlayingAudio) return;
+
+      setTimeout(() => {
+        if (!isPlayingAudio) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      }, delay);
+    }
+
+    function startMelodyLoop() {
+      const ragaScale = [293.66, 329.63, 369.99, 440.00, 493.88, 554.37, 587.33];
+      const melodyPattern = [
+        { note: ragaScale[0], dur: 0.8 },
+        { note: ragaScale[1], dur: 0.6 },
+        { note: ragaScale[2], dur: 1.2 },
+        { note: ragaScale[3], dur: 0.9 },
+        { note: ragaScale[4], dur: 0.7 },
+        { note: ragaScale[3], dur: 0.8 },
+        { note: ragaScale[2], dur: 1.4 },
+        { note: ragaScale[1], dur: 0.6 },
+        { note: ragaScale[0], dur: 1.5 }
+      ];
+
+      let currentDelay = 0;
+      melodyPattern.forEach(item => {
+        playNote(item.note, item.dur, currentDelay * 1000);
+        currentDelay += item.dur * 0.95;
+      });
+
+      musicInterval = setTimeout(() => {
+        if (isPlayingAudio && isUsingSynth) startMelodyLoop();
+      }, currentDelay * 1000);
+    }
+
+    function startTanpuraDrone() {
+      const droneFreqs = [146.83, 220.00];
+      droneOscs = droneFreqs.map(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        return osc;
+      });
+    }
+
+    function startShehnaiAudio() {
+      initAudioContext();
+      isPlayingAudio = true;
+      isUsingSynth = true;
+      updateAudioUI(true);
+
+      startTanpuraDrone();
+      startMelodyLoop();
+    }
+
+    function stopShehnaiAudio() {
+      clearTimeout(musicInterval);
+      droneOscs.forEach(osc => {
+        try { osc.stop(); } catch(e){}
+      });
+      droneOscs = [];
+    }
+    function addToCalendar() {
+  const title = "Ishmeet & Shruti's Wedding";
+  const details = "Join us for the wedding celebration of Ishmeet Singh & Shruti Sharma at Andaaz Mansion, New Delhi.";
+  const location = "Andaaz Mansion, 63, Rama Rd, Kirti Nagar, New Delhi, Delhi";
+  // Date format: YYYYMMDDTHHmmSSZ (UTC time for Feb 7, 2027 at 18:00 IST -> approx 12:30 UTC)
+  const startTime = "20270207T123000Z";
+  const endTime = "20270207T180000Z";
+
+  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startTime}/${endTime}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+  
+  window.open(googleCalendarUrl, '_blank');
+}
+// Toggle RSVP Modal Visibility
+function toggleRsvpModal() {
+  const modal = document.getElementById('rsvpModal');
+  modal.classList.toggle('hidden');
+  
+  // Reset view when reopening
+  document.getElementById('rsvpForm').classList.remove('hidden');
+  document.getElementById('rsvpSuccess').classList.add('hidden');
+  document.getElementById('rsvpForm').reset();
+}
+
+// Handle RSVP Form Submission & Trigger Celebration
+function submitRsvpForm(e) {
+  e.preventDefault();
+  
+  // Hide form and show success message
+  document.getElementById('rsvpForm').classList.add('hidden');
+  document.getElementById('rsvpSuccess').classList.remove('hidden');
+
+  // Trigger celebratory confetti burst!
+  if (typeof triggerPartyPopup === 'function') {
+    triggerPartyPopup();
+  }
+  // Hide/Show Guest Count depending on Attendance selection
+function toggleGuestCountField() {
+  const status = document.getElementById('guestStatus').value;
+  const countWrapper = document.getElementById('guestCountWrapper');
+  
+  if (status === 'Regretfully Unable') {
+    countWrapper.style.display = 'none';
+  } else {
+    countWrapper.style.display = 'block';
+  }
+}
+}
+// ==========================================
+// FLOATING PETALS & GOLD DUST CANVAS ENGINE
+// ==========================================
+(function initFloatingFlowers() {
+  const canvas = document.getElementById('flowerCanvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  // Handle screen resize
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const numParticles = 30; // Total count of floating items
+  const particles = [];
+  const colors = ['#D4AF37', '#800020', '#F8E9B0']; // Gold, Maroon & Light Gold
+
+  // Create initial random particles
+  for (let i = 0; i < numParticles; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 7 + 4,
+      speedY: Math.random() * 1.2 + 0.6,
+      speedX: Math.random() * 0.8 - 0.4,
+      rotation: Math.random() * 360,
+      rotationSpeed: Math.random() * 1.5 - 0.75,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      isPetal: Math.random() > 0.3 // 70% Petals, 30% Gold Sparkles
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach(p => {
+      p.y += p.speedY;
+      p.x += Math.sin(p.y * 0.01) + p.speedX;
+      p.rotation += p.rotationSpeed;
+
+      // Wrap around top of screen when reaching bottom
+      if (p.y > height + 20) {
+        p.y = -20;
+        p.x = Math.random() * width;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotation * Math.PI) / 180);
+
+      if (p.isPetal) {
+        // Draw Soft Royal Petal
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.65;
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-p.size, -p.size, -p.size, p.size, 0, p.size * 1.4);
+        ctx.bezierCurveTo(p.size, p.size, p.size, -p.size, 0, 0);
+        ctx.fill();
+      } else {
+        // Draw Glowing Gold Sparkle
+        ctx.beginPath();
+        ctx.fillStyle = '#F8E9B0';
+        ctx.globalAlpha = 0.8;
+        ctx.arc(0, 0, p.size / 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  render();
+})();
+// ==========================================
+// WISH BOX INTERACTION LOGIC
+// ==========================================
+function submitWish() {
+  const nameInput = document.getElementById('guestNameInput');
+  const wishInput = document.getElementById('guestWishInput');
+  const wishesList = document.getElementById('wishesList');
+
+  const name = nameInput.value.trim();
+  const wish = wishInput.value.trim();
+
+  // Simple validation
+  if (!name || !wish) {
+    alert('Please enter both your name and a wish!');
+    return;
+  }
+
+  // Create new wish card element
+  const wishCard = document.createElement('div');
+  wishCard.className = 'wish-item p-3 rounded-lg text-xs shadow-sm opacity-0 transition-opacity duration-500';
+  wishCard.innerHTML = `
+    <div class="flex justify-between font-bold text-royalRed">
+      <span>${escapeHtml(name)}</span>
+      <span class="text-[10px] text-goldAccent">Just now</span>
+    </div>
+    <p class="text-deepMaroon mt-1 font-hindi">${escapeHtml(wish)}</p>
+  `;
+
+  // Prepend to the top of the list so new wishes show first
+  wishesList.prepend(wishCard);
+
+  // Fade in effect
+  setTimeout(() => {
+    wishCard.classList.remove('opacity-0');
+  }, 50);
+
+  // Clear inputs
+  nameInput.value = '';
+  wishInput.value = '';
+}
+
+// Security helper to prevent HTML injection in user inputs
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+ 
+ </script>
+ 
+</body>
+</html>
+
+
+
